@@ -17,7 +17,7 @@ const scores = {
 
   // Ballot 3 - Teacher Representative
   teacher: {
-    "MS. LEENA SHARMEEN HAQ": 80,
+    "MS. LEENA SHARMEEN HAQ": 8,
     "MRS. FIONA SINGH": 9,
     "MS. ELENA GUSEVA": 10
   }
