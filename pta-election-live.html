@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>ISD PTA Election - Live Results</title>
+  <script src="scores.js"></script> <!-- ← Connects the scores -->
+
+  <style>
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background-color: #f8f9fa;
+      color: #333;
+      margin: 0;
+      padding: 20px;
+      line-height: 1.5;
+    }
+
+    .container {
+      max-width: 1100px;
+      margin: 0 auto;
+      background: white;
+      border-radius: 12px;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+      overflow: hidden;
+    }
+
+    .header {
+      background: linear-gradient(135deg, #0a6b3a, #128c4e);
+      color: white;
+      padding: 30px 20px;
+      text-align: center;
+    }
+
+    .header h1 { margin: 0; font-size: 2.4rem; letter-spacing: 1px; }
+    .header .subtitle { font-size: 1.3rem; margin: 8px 0 0; opacity: 0.9; }
+    .live {
+      background: #ff4444;
+      color: white;
+      display: inline-block;
+      padding: 6px 18px;
+      border-radius: 20px;
+      font-weight: bold;
+      margin: 15px 0 5px;
+      font-size: 1.1rem;
+    }
+
+    .ballot-section {
+      padding: 30px 25px;
+      border-bottom: 1px solid #eee;
+    }
+
+    .ballot-section:last-child { border-bottom: none; }
+
+    .ballot-title {
+      color: #0a6b3a;
+      font-size: 1.6rem;
+      margin: 0 0 25px 0;
+      padding-bottom: 12px;
+      border-bottom: 3px solid #0a6b3a;
+      display: inline-block;
+    }
+
+    .candidates-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 25px 20px;
+      margin-top: 20px;
+    }
+
+    .candidate {
+      text-align: center;
+      position: relative;
+    }
+
+    .candidate img {
+      width: 100%;
+      max-width: 180px;
+      height: 180px;
+      object-fit: cover;
+      border-radius: 12px;
+      border: 4px solid #e8f5ee;
+      margin-bottom: 12px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    }
+
+    .name {
+      font-weight: bold;
+      font-size: 1.1rem;
+      margin: 8px 0 4px;
+      color: #222;
+    }
+
+    .score {
+      font-size: 1.4rem;
+      font-weight: bold;
+      color: #0a6b3a;
+      margin: 6px 0;
+      background: #e8f5ee;
+      padding: 4px 12px;
+      border-radius: 8px;
+      display: inline-block;
+    }
+
+    /* .checkbox {
+      width: 28px;
+      height: 28px;
+      border: 3px solid #555;
+      border-radius: 6px;
+      margin: 12px auto 0;
+      background: white;
+    } */
+
+    @media (max-width: 700px) {
+      .candidates-grid { grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); }
+      .candidate img { max-width: 140px; height: 140px; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+
+  <div class="header">
+    <h1>ISD PTA ELECTION</h1>
+    <div class="subtitle">International School Dhaka</div>
+    <div class="live">LIVE RESULTS</div>
+  </div>
+
+  <!-- Ballot 1 -->
+  <div class="ballot-section">
+    <h2 class="ballot-title">BALLOT #1 – PRESIDENT / VICE PRESIDENT CANDIDATES</h2>
+    <div class="candidates-grid" id="ballot1"></div>
+  </div>
+
+  <!-- Ballot 2 -->
+  <div class="ballot-section">
+    <h2 class="ballot-title">BALLOT #2 – TREASURER / PARENT HOMEROOM REPRESENTATIVE</h2>
+    <div class="candidates-grid" id="ballot2"></div>
+  </div>
+
+  <!-- Ballot 3 -->
+  <div class="ballot-section">
+    <h2 class="ballot-title">BALLOT #3 – TEACHER REPRESENTATIVE</h2>
+    <div class="candidates-grid" id="ballot3"></div>
+  </div>
+
+</div>
+
+<script>
+// Fixed mapping of candidate names → image paths (update paths as needed)
+const candidateImages = {
+  // Ballot 1 - President / Vice President
+  "MR. G. M. MASHFIQUR RAHMAN": "images/mashfiqure.jpg",
+  "MRS. FARZANA ZERIN CHOUDHURY": "images/farzana.jpg",
+  "MRS. SHIFAT E LAMIA": "images/shifat.jpg",
+  "MRS. SHIMMI MOMENA ISMAIL SARKER": "images/shimmi.jpg",
+
+  // Ballot 2 - Treasurer / Parent Homeroom Representative
+  "MRS. SHIFAT E LAMIA": "images/shifat.jpg",           // same person, same photo
+  "MRS. TAHSINA RAHMAN WAFA": "images/tahsina.jpg",
+  "MRS. RUMANA HUUQ LUVA": "images/rumana.jpg",
+
+  // Ballot 3 - Teacher Representative
+  "MS. LEENA SHARMEEN HAQ": "images/leena.jpg",
+  "MRS. FIONA SINGH": "images/fiona.jpg",
+  "MS. ELENA GUSEVA": "images/elena.jpg"
+};
+
+function renderCandidates(containerId, category) {
+  const container = document.getElementById(containerId);
+  let candidates = [];
+
+  if (category === 'president') {
+    candidates = [
+      "MR. G. M. MASHFIQUR RAHMAN",
+      "MRS. FARZANA ZERIN CHOUDHURY",
+      "MRS. SHIFAT E LAMIA",
+      "MRS. SHIMMI MOMENA ISMAIL SARKER"
+    ];
+  } else if (category === 'treasurer') {
+    candidates = [
+      "MRS. SHIFAT E LAMIA",
+      "MRS. TAHSINA RAHMAN WAFA",
+      "MRS. RUMANA HUUQ LUVA"
+    ];
+  } else if (category === 'teacher') {
+    candidates = [
+      "MS. LEENA SHARMEEN HAQ",
+      "MRS. FIONA SINGH",
+      "MS. ELENA GUSEVA"
+    ];
+  }
+
+  const html = candidates.map(name => {
+    const imgSrc = candidateImages[name] || "https://via.placeholder.com/180x180?text=No+Photo";
+    return `
+      <div class="candidate">
+        <img src="${imgSrc}" alt="${name}" onerror="this.src='https://via.placeholder.com/180x180?text=Photo+Not+Found'">
+        <div class="name">${name}</div>
+        <div class="score">${electionScores[category][name] || 0} votes</div>
+        <div class="checkbox"></div>
+      </div>
+    `;
+  }).join('');
+
+  container.innerHTML = html;
+}
+
+// Render all ballots
+renderCandidates('ballot1', 'president');
+renderCandidates('ballot2', 'treasurer');
+renderCandidates('ballot3', 'teacher');
+</script>
+
+</body>
+</html>
