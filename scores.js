@@ -2,10 +2,10 @@
 const scores = {
   // Ballot 1 - President / Vice President
   president: {
-    "MR. G. M. MASHFIQUR RAHMAN": 10,
-    "MRS. FARZANA ZERIN CHOUDHURY": 20,
-    "MRS. SHIFAT E LAMIA": 30,
-    "MRS. SHIMMI MOMENA ISMAIL SARKER": 4
+    "MR. G. M. MASHFIQUR RAHMAN": 100,
+    "MRS. FARZANA ZERIN CHOUDHURY": 200,
+    "MRS. SHIFAT E LAMIA": 300,
+    "MRS. SHIMMI MOMENA ISMAIL SARKER": 400
   },
 
   // Ballot 2 - Treasurer / Parent Homeroom Representative
